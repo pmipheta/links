@@ -89,11 +89,11 @@ test("index page is served with security headers", async (t) => {
   assert.equal(response.headers.get("x-frame-options"), "DENY");
 });
 
-test("metrics endpoint exposes counters", async (t) => {
+test("metrics endpoint is open and exposes counters", async (t) => {
   const app = await startServer({ basicUser: "u", basicPassword: "p" });
   t.after(() => app.close());
 
-  const response = await fetch(`${app.base}/metrics`, { headers: basic("u", "p") });
+  const response = await fetch(`${app.base}/metrics`);
   const body = await response.text();
 
   assert.equal(response.status, 200);

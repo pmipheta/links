@@ -20,7 +20,7 @@ password in one place, reachable only over Tailscale.
 |---|---|---|
 | `GET /` | Basic | HTML page |
 | `GET /api/links` | Basic | JSON data for the page |
-| `GET /metrics` | Basic | Prometheus text metrics |
+| `GET /metrics` | none | Prometheus text metrics |
 | `GET /health` | none | Liveness + link count |
 
 ## Data file

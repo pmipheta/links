@@ -62,17 +62,6 @@ export function createAppServer({
         );
       }
 
-      if (!isAuthorized(req.headers.authorization, basicUser, basicPassword)) {
-        return send(401, "Authentication required", {
-          "WWW-Authenticate": 'Basic realm="links", charset="UTF-8"',
-        });
-      }
-
-      if (url.pathname === "/api/links") {
-        const data = await loadLinks();
-        return send(200, JSON.stringify(data), { "Content-Type": contentTypeFor(".json") });
-      }
-
       if (url.pathname === "/metrics") {
         const data = await loadLinks().catch(() => ({ groups: [] }));
         const body = renderMetrics({
@@ -83,6 +72,17 @@ export function createAppServer({
         return send(200, body, {
           "Content-Type": "text/plain; version=0.0.4; charset=utf-8",
         });
+      }
+
+      if (!isAuthorized(req.headers.authorization, basicUser, basicPassword)) {
+        return send(401, "Authentication required", {
+          "WWW-Authenticate": 'Basic realm="links", charset="UTF-8"',
+        });
+      }
+
+      if (url.pathname === "/api/links") {
+        const data = await loadLinks();
+        return send(200, JSON.stringify(data), { "Content-Type": contentTypeFor(".json") });
       }
 
       const file = STATIC_FILES.get(url.pathname);
