@@ -5,6 +5,8 @@
 A private "access links" page for my VPS: every service, its URL, username and
 password in one place, reachable only over Tailscale.
 
+![Access Links page](docs/links-page.png)
+
 - Node.js standard library only (no runtime dependencies, no build step).
 - Reads `data/links.json` (mounted read-only) on every request; edits appear
   without a restart.
