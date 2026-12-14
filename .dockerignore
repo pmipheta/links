@@ -1,0 +1,10 @@
+.git
+.github
+.env
+data/links.json
+node_modules
+tests
+README.md
+Dockerfile
+docker-compose.yml
+.dockerignore

@@ -1,0 +1,91 @@
+{
+  "title": "Prince — Access Links",
+  "subtitle": "ทุกบริการของ VPS srv1971066",
+  "groups": [
+    {
+      "name": "Public",
+      "items": [
+        {
+          "name": "shorten.url",
+          "url": "https://shorten.srv1971066.hstgr.cloud",
+          "note": "URL shortener",
+          "tags": ["public"]
+        },
+        {
+          "name": "infra-map",
+          "url": "https://infra.srv1971066.hstgr.cloud",
+          "user": "prince",
+          "password": "CHANGE_ME",
+          "note": "Docker topology + snapshots",
+          "tags": ["public", "basic-auth"]
+        }
+      ]
+    },
+    {
+      "name": "Tailscale",
+      "items": [
+        {
+          "name": "Grafana",
+          "url": "http://100.79.85.72:13001",
+          "user": "prince",
+          "password": "CHANGE_ME",
+          "tags": ["tailnet"]
+        },
+        {
+          "name": "Prometheus",
+          "url": "http://100.79.85.72:19090",
+          "tags": ["tailnet"]
+        },
+        {
+          "name": "This page",
+          "url": "http://100.79.85.72:13002",
+          "user": "prince",
+          "password": "CHANGE_ME",
+          "tags": ["tailnet"]
+        }
+      ]
+    },
+    {
+      "name": "Localhost (SSH tunnel)",
+      "items": [
+        {
+          "name": "Alertmanager",
+          "url": "http://localhost:19093",
+          "note": "ssh -N -L 19093:127.0.0.1:19093 vps",
+          "tags": ["tunnel"]
+        }
+      ]
+    },
+    {
+      "name": "Ops",
+      "items": [
+        {
+          "name": "SSH",
+          "url": "ssh vps",
+          "note": "Tailscale 100.79.85.72 · key id_ed25519_vps",
+          "tags": ["ssh"]
+        },
+        {
+          "name": "GitHub — infra-map",
+          "url": "https://github.com/pmipheta/infra-map",
+          "tags": ["git"]
+        },
+        {
+          "name": "GitHub — shorten_url",
+          "url": "https://github.com/pmipheta/shorten_url",
+          "tags": ["git"]
+        },
+        {
+          "name": "GitHub — market-report",
+          "url": "https://github.com/pmipheta/market-report",
+          "tags": ["git"]
+        },
+        {
+          "name": "Tailscale admin",
+          "url": "https://login.tailscale.com/admin/machines",
+          "tags": ["admin"]
+        }
+      ]
+    }
+  ]
+}

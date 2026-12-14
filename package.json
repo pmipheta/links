@@ -1,0 +1,15 @@
+{
+  "name": "links",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Private access-links page (Tailscale only)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/lib.test.js tests/server.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

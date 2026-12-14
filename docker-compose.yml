@@ -1,0 +1,32 @@
+name: links
+
+services:
+  app:
+    image: ghcr.io/pmipheta/links:${IMAGE_TAG:-latest}
+    container_name: links
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      LINKS_FILE: /data/links.json
+    ports:
+      # bound to the tailnet interface only
+      - "100.79.85.72:13002:8080"
+    volumes:
+      - ./data:/data:ro
+    user: "1000:1000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 96m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
