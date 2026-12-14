@@ -31,7 +31,7 @@ is **not** committed. Shape:
 ```json
 {
   "title": "Prince — Access Links",
-  "subtitle": "ทุกบริการของ VPS",
+  "subtitle": "All VPS services",
   "groups": [
     {
       "name": "Tailscale",
